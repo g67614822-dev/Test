@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Commandes</title>
+</head>
+<body>
+
+<h2>📦 Commandes reçues</h2>
+
+<div id="liste"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js";
+import { getFirestore, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBSat2wqXSQrMan2MeXcGD8MmxieZRWocY",
+  authDomain: "test-e6c7a.firebaseapp.com",
+  projectId: "test-e6c7a",
+  storageBucket: "test-e6c7a.firebasestorage.app",
+  messagingSenderId: "420414513850",
+  appId: "1:420414513850:web:b215eb28403c2a13251883",
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+const liste = document.getElementById("liste");
+
+onSnapshot(collection(db, "commandes"), (snapshot) => {
+  liste.innerHTML = "";
+
+  snapshot.forEach(doc => {
+    const data = doc.data();
+    liste.innerHTML += `
+      <div style="border:1px solid black; margin:10px; padding:10px;">
+        <b>Nom:</b> ${data.nom} <br>
+        <b>ID FF:</b> ${data.idff} <br>
+        <b>Diamonds:</b> ${data.diamonds} <br>
+      </div>
+    `;
+  });
+});
+</script>
+
+</body>
+</html>

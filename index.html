@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Commande FF</title>
+</head>
+<body>
+
+<h2>Commander des Diamonds 💎</h2>
+
+<input type="text" id="nom" placeholder="Ton nom"><br><br>
+<input type="text" id="idff" placeholder="ID Free Fire"><br><br>
+<select id="diamonds">
+  <option>100💎</option>
+  <option>500💎</option>
+  <option>1000💎</option>
+</select><br><br>
+
+<button onclick="envoyer()">Commander</button>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js";
+import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBSat2wqXSQrMan2MeXcGD8MmxieZRWocY",
+  authDomain: "test-e6c7a.firebaseapp.com",
+  projectId: "test-e6c7a",
+  storageBucket: "test-e6c7a.firebasestorage.app",
+  messagingSenderId: "420414513850",
+  appId: "1:420414513850:web:b215eb28403c2a13251883",
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+window.envoyer = async function () {
+  const nom = document.getElementById("nom").value;
+  const idff = document.getElementById("idff").value;
+  const diamonds = document.getElementById("diamonds").value;
+
+  await addDoc(collection(db, "commandes"), {
+    nom,
+    idff,
+    diamonds,
+    date: new Date()
+  });
+
+  alert("Commande envoyée ✅");
+}
+</script>
+
+</body>
+</html>
